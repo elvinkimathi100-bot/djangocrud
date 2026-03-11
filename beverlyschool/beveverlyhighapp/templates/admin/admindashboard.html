@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="alert alert-success" role="alert">
+        Student information updated successfully!
+    </div>
+    <h1>Admin Dashboard</h1>
+    <table class="table table-info-striped-columns">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Course</th>
+                <th>Actions</th>
+            
+            </tr>
+        </thead>
+        <tbody>
+            {% for x in students %}
+            <tr>
+                <td>{{ x.firstname }} {{ x.lastname }}</td>
+                <td>{{ x.age }}</td>
+                <td>{{ x.course }}</td>
+                <td><a href="{% url 'delete' x.id %}" class="btn btn-danger">DELETE</a>
+        
+                <a href="{% url 'update' x.id %}" class="btn btn-primary">UPDATE</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

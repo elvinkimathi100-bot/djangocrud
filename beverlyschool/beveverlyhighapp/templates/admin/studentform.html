@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}ADD STUDENT{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="row  justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm p-4">
+    <h1 class="bg-danger">Welcome to Beverly High School Student Form</h1>
+    <p>Please fill out the form below to submit your information.</p>
+    <form method="POST">
+        {% csrf_token %}
+      {{ form.as_p }}
+    {%if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success alert-danger fade show alert-{{ message.tags }} alert-dismissible" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+        <button class="btn btn-primary w-100 mt-3" type="submit" data-bs-dismiss="alert">
+{% if form.instance.id %}UPDATE STUDENT{% else %}ADD STUDENT{% endif %}
+</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

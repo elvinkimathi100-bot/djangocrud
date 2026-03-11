@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4">
+<h1 class="text-center">Register for Beverly High School</h1>
+<form method="POST" class="card card-body shadow">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary mb-3" type="submit">Register</button>
+    <p class="text-center mt-3">Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+</form>
+</div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+{% endblock %}
